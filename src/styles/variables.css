@@ -1,0 +1,28 @@
+:root {
+  --bg-primary: #050816;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2332;
+  --accent: #3b82f6;
+  --accent-secondary: #06b6d4;
+  --success: #10b981;
+  --text-primary: #ffffff;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-glow: rgba(59, 130, 246, 0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.15);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --nav-height: 72px;
+  --section-padding: clamp(4rem, 8vw, 7rem);
+  --container-max: 1200px;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --glass-bg: rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  --gradient-text: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  --gradient-accent: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+}
