@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://sangramdey.dev';
+export const SITE_URL = 'https://sangram-dey.github.io/Portfolio/';
 
 export const SEO = {
   title: 'Sangram Dey — Full Stack Developer',
@@ -29,10 +29,10 @@ export const structuredData = {
   name: 'Sangram Dey',
   jobTitle: 'Full Stack Developer',
   url: SITE_URL,
-  email: 'sangram.official04@gmail.com',
+  email: 'sangrambktpc17@gmail.com',
   sameAs: [
     'https://linkedin.com/in/sangram-dey-8a193a238',
-    'https://github.com/sangramdey',
+    'https://github.com/Sangram-Dey',
   ],
   knowsAbout: [
     'React.js',

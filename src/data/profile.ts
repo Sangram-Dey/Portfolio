@@ -1,16 +1,18 @@
+import { asset } from '../utils/asset';
+
 export const profile = {
   name: 'Sangram Dey',
-  title: 'Full Stack Developer',
+  title: 'Full Stack Engineer (MERN)',
   tagline:
-    'Building scalable web applications, enterprise SaaS products, payment systems, and AI-powered solutions with React, Node.js, and MongoDB.',
+    'Shipping production SaaS and marketplace apps on the MERN stack, with secure APIs, subscription billing and LLM features like AI reports and RAG search.',
   greeting: "Hi, I'm",
   yearsExperience: 3,
   currentCompany: 'Viacon',
-  currentRole: 'Full Stack Developer',
+  currentRole: 'MERN Stack Developer',
   location: 'Kolkata, West Bengal',
   phone: '7908915140',
-  email: 'sangram.official04@gmail.com',
-  resumePath: '/resume.pdf',
+  email: 'sangrambktpc17@gmail.com',
+  resumePath: asset('resume.pdf'),
   education: {
     degree: 'B.Tech in Computer Science & Engineering',
     university: 'Sister Nivedita University',
@@ -19,9 +21,9 @@ export const profile = {
   },
   about: {
     story:
-      'Full Stack Developer with 3+ years of experience building scalable web applications using React.js, Node.js, Express.js, MongoDB, PostgreSQL, and REST APIs. Experienced in enterprise SaaS development, payment gateway integrations (Stripe, PayPal, OpenPix), authentication systems, AWS S3, and AI-powered solutions using OpenAI APIs.',
+      'Full Stack Engineer with 3+ years delivering production SaaS and marketplace apps on the MERN stack. I build secure REST APIs, RBAC, subscription billing and payment integrations, plus LLM features such as AI-generated reports and RAG search with Gemini and OpenAI.',
     goals:
-      'Currently expanding backend expertise with NestJS, Redis, Docker, CI/CD, and System Design while delivering production-ready applications. I aim to join a product-driven team where I can architect scalable systems and ship features that create real business impact.',
+      'I use AI-assisted development (Cursor, Claude) to spend my time on system logic, data flow and business rules. Currently learning Redis, Docker, CI/CD and System Design.',
     competencies: [
       'Full Stack Development',
       'REST API Development',

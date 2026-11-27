@@ -9,9 +9,9 @@ export const NAV_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = {
-  email: 'mailto:sangram.official04@gmail.com',
+  email: 'mailto:sangrambktpc17@gmail.com',
   linkedin: 'https://linkedin.com/in/sangram-dey-8a193a238',
-  github: 'https://github.com/sangramdey',
+  github: 'https://github.com/Sangram-Dey',
   whatsapp: 'https://wa.me/917908915140',
   location: 'Kolkata, West Bengal',
 } as const;
