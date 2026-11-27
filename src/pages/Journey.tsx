@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { StartGate } from '../experience/StartGate';
+import { useJourney } from '../experience/store';
 
 export function Journey() {
-  // shortcut: local state until Task 4's journey store owns `started` and `soundOn`.
-  const [started, setStarted] = useState(false);
+  const started = useJourney((s) => s.started);
+  const start = useJourney((s) => s.start);
 
-  return started ? <main id="main-content" aria-label="3D career journey" /> : <StartGate onStart={() => setStarted(true)} />;
+  return started ? <main id="main-content" aria-label="3D career journey" /> : <StartGate onStart={start} />;
 }
