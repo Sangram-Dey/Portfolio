@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# real product screenshots (contain private data), never deploy or commit
+design/reference/

@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- Product shots with dummy data, recreated from the real apps' layouts. Open as shots.html?p=<product>&s=<n>; render.sh captures each at 1600×1000. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--text);background:var(--stage)}
+.stage{position:absolute;inset:0;background:radial-gradient(1200px 700px at 85% 0%,var(--glow),transparent 60%),radial-gradient(900px 600px at 0% 100%,var(--glow2),transparent 60%),var(--stage)}
+.win{position:absolute;left:80px;top:70px;width:1440px;height:860px;border-radius:22px;overflow:hidden;background:var(--bg);display:flex;box-shadow:0 40px 120px -30px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+.side{width:236px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.logo b{display:block;font-size:15px}.logo small{color:var(--muted);font-size:12px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:500;margin-bottom:2px}
+.nav a i{width:16px;height:16px;border-radius:5px;border:1.6px solid currentColor;opacity:.8}
+.nav a.on{background:var(--soft);color:var(--brandText)}
+.who{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.who b{font-size:13px;display:block}.who small{color:var(--muted);font-size:11.5px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-weight:600}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:500;color:var(--muted)}
+.chip.b{border-color:transparent;background:var(--soft);color:var(--brandText)}
+.body{padding:26px 28px;display:flex;flex-direction:column;gap:18px;overflow:hidden;flex:1}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brandText);font-weight:600}
+h1{font-size:30px;letter-spacing:-.02em;font-weight:700;margin-top:6px}h1 em{font-style:normal;color:var(--brandText)}
+h2{font-size:17px;font-weight:600}
+.sub{color:var(--muted);margin-top:6px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.hero{background:linear-gradient(120deg,var(--soft),var(--panel) 70%);border-color:var(--softLine)}
+.row{display:flex;gap:14px}.row>*{flex:1;min-width:0}
+.stat small{color:var(--muted);font-size:12px;font-weight:500}.stat b{display:block;font-size:28px;font-weight:700;margin:6px 0 2px;letter-spacing:-.02em}.stat span{font-size:12px;color:var(--muted)}
+.stat.acc{border-left:3px solid var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:10px;font-weight:600;font-size:13.5px;border:1px solid var(--line);background:var(--panel)}
+.btn.p{background:var(--brand);color:#fff;border-color:transparent}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);font-weight:500}tr:last-child td{border:0}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--brandText)}
+.pill.g{background:rgba(16,185,129,.14);color:#0e9f6e}.pill.y{background:rgba(245,158,11,.16);color:#b7791f}.pill.n{background:var(--chipBg);color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--brand)}
+.muted{color:var(--muted)}.mono{font-family:'JetBrains Mono',monospace}
+.bar{height:8px;border-radius:99px;background:var(--chipBg);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--muted);margin:0 6px 6px 0}
+svg text{font-family:Inter;fill:var(--muted);font-size:11px}
+</style>
+</head>
+<body><div class="stage"></div><div class="win" id="w"></div>
+<script>
+const T = {
+  light: {stage:'#eceef2', bg:'#f7f7f8', side:'#fbfbfc', panel:'#ffffff', text:'#15171c', muted:'#6b7280', line:'#e7e8ec', chipBg:'#eef0f3'},
+  dark:  {stage:'#07080b', bg:'#0f1115', side:'#0c0e12', panel:'#15181e', text:'#eef0f4', muted:'#8b93a3', line:'#232731', chipBg:'#1d2129'},
+};
+const P = {
+  corda:{name:'Corda', sub:'Pro plan', mode:'light', brand:'#f26b1d', brandText:'#d9560f', mark:'C'},
+  cordaAdmin:{name:'Corda Admin', sub:'Admin console', mode:'light', brand:'#7c3aed', brandText:'#6d28d9', mark:'CA'},
+  semgrades:{name:'SEMGrades', sub:'Workspace', mode:'dark', brand:'#8b5cf6', brandText:'#a78bfa', mark:'S'},
+  sourcework:{name:'Sourcework', sub:'Projects', mode:'dark', brand:'#14b8a6', brandText:'#2dd4bf', mark:'Sw'},
+  jobTracker:{name:'Job Tracker', sub:'AI job search desk', mode:'light', brand:'#0f766e', brandText:'#0f766e', mark:'J'},
+  activityTime:{name:'Activity Time', sub:'Provider admin', mode:'light', brand:'#d6246e', brandText:'#c0195f', mark:'AT'},
+  howzy:{name:'Howzy', sub:'Home and pet sitting', mode:'light', brand:'#0d9488', brandText:'#0f766e', mark:'H'},
+  visionCompass:{name:'Vision Compass', sub:'Career guidance', mode:'light', brand:'#4f46e5', brandText:'#4338ca', mark:'VC'},
+};
+function theme(k){const p=P[k],t=T[p.mode],r=document.documentElement.style;
+  Object.entries({...t,brand:p.brand,brandText:p.brandText,soft:p.brand+(p.mode==='dark'?'26':'14'),softLine:p.brand+'33',glow:p.brand+(p.mode==='dark'?'30':'26'),glow2:p.brand+'14'}).forEach(([a,b])=>r.setProperty('--'+a,b));}
+const side=(k,items,on,who)=>`<aside class="side"><div class="logo"><div class="mark">${P[k].mark}</div><div><b>${P[k].name}</b><small>${P[k].sub}</small></div></div>
+  <nav class="nav">${items.map((x,i)=>`<a class="${i===on?'on':''}"><i></i>${x}</a>`).join('')}</nav>
+  <div class="who"><div class="av">${who[0].split(' ').map(w=>w[0]).join('')}</div><div><b>${who[0]}</b><small>${who[1]}</small></div></div></aside>`;
+const stat=(l,v,s,acc)=>`<div class="card stat ${acc?'acc':''}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+const table=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+function smooth(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;}return d;}
+function area(series,w,h,labels){const n=series[0].v.length,max=Math.max(...series.flatMap(s=>s.v))*1.15,X=i=>40+i*(w-60)/(n-1),Y=v=>h-28-v/max*(h-48);
+  let g='';for(let i=0;i<=4;i++){const y=20+i*(h-48)/4;g+=`<line x1="40" x2="${w-20}" y1="${y}" y2="${y}" stroke="var(--line)"/>`;}
+  const paths=series.map((s,k)=>{const pts=s.v.map((v,i)=>[X(i),Y(v)]);const d=smooth(pts);
+    return `<defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".35"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${X(n-1)},${h-28} L${X(0)},${h-28}Z" fill="url(#g${k})"/><path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.5"/>`;}).join('');
+  const lab=(labels||[]).map((t,i)=>`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${t}</text>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;margin-top:10px">${g}${paths}${lab}</svg>`;}
+function donut(segs,size){const r=size/2-14,C=2*Math.PI*r,tot=segs.reduce((a,s)=>a+s.v,0);let off=0;
+  return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg)">${segs.map(s=>{const l=s.v/tot*C;const c=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${s.c}" stroke-width="26" stroke-dasharray="${l-3} ${C}" stroke-dashoffset="${-off}"/>`;off+=l;return c;}).join('')}</svg>`;}
+const bars=(vals,w,h,c)=>{const m=Math.max(...vals),bw=(w-40)/vals.length;return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;margin-top:10px">${vals.map((v,i)=>`<rect x="${20+i*bw+bw*.25}" y="${h-10-v/m*(h-30)}" width="${bw*.5}" height="${v/m*(h-30)}" rx="6" fill="${c}"/>`).join('')}</svg>`;};
+const dom=d=>`<span class="dot"></span>${d}`;
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+const SHOTS = {
+corda:[
+ ()=>['corda',`${side('corda',['Home','Opportunities','Campaigns','Reports','AI Insights','Team','Wallet','Billing','Settings'],0,['Alex Morgan','alex@northwind.io'])}
+  <div class="main"><div class="top">Home<div class="chips"><span class="chip">northwind.io</span><div class="av">AM</div></div></div><div class="body">
+  <div class="card hero"><span class="pill">Pro plan active</span><h1 style="margin-top:12px">418 opportunities matched for <em>northwind.io</em></h1>
+  <p class="sub">AI-curated publisher opportunities based on your niche, authority and goals.</p>
+  <div class="row" style="margin-top:16px;max-width:640px"><span class="btn p">Explore all opportunities</span><span class="btn">Create campaign</span></div></div>
+  <div class="card" style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span class="eyebrow">Competitor authority benchmark</span><h2 style="margin-top:8px">Competitor authority gap</h2><p class="sub">Which competitor domains are ahead, and by how many authority points.</p></div>
+  <div class="row" style="flex:none;width:460px">${stat('Competitors','12','compared')}${stat('Highest DR','86','brightlabs.com')}${stat('Avg. gap','34','points')}</div></div>
+  <div style="margin-top:14px">${table(['Competitor domain','Competitor DR','Backlinks','Gap ahead'],[[dom('brightlabs.com'),'86','812.4K','<span class="pill">42</span>'],[dom('lumenmedia.co'),'74','204.9K','<span class="pill">36</span>'],[dom('pixelforge.io'),'71','96.2K','<span class="pill">31</span>'],[dom('orbitgrowth.com'),'68','133.7K','<span class="pill">27</span>']])}</div></div>
+  </div></div>`],
+ ()=>['corda',`${side('corda',['Home','Opportunities','Campaigns','Reports','AI Insights','Team','Wallet','Billing','Settings'],1,['Alex Morgan','alex@northwind.io'])}
+  <div class="main"><div class="top">Opportunities<div class="chips"><span class="chip">northwind.io</span><div class="av">AM</div></div></div><div class="body">
+  <div><span class="eyebrow">Publisher marketplace</span><h1>Opportunities</h1><p class="sub">Publishers ranked by authority, reach, relevance and AI fit for your workspace.</p></div>
+  <div class="row">${stat('Matched opportunities','418','verified publishers',1)}${stat('Best-fit sites','264','AI score 80+',1)}${stat('High authority','9','DR 70+',1)}${stat('Average AI score','86/100','portfolio fit',1)}</div>
+  <div class="grid2" style="flex:1">${[['techdaily.io','Technology · India','94','62','18.4K','3%'],['greenleaf.blog','Lifestyle · UK','91','48','9.1K','2%'],['startupwire.co','Business · US','88','57','22.0K','4%'],['codecraft.dev','Software · Global','86','53','12.7K','1%']].map(([d,c,s,dr,tr,sp])=>`
+   <div class="card"><div style="display:flex;justify-content:space-between"><div style="display:flex;gap:12px;align-items:center"><div class="mark" style="width:40px;height:40px">${d[0].toUpperCase()}</div><div><b style="font-size:16px">${d}</b><div class="muted" style="font-size:12.5px;margin-top:2px">${c}</div></div></div>
+   <div style="text-align:center;padding:6px 14px;border:1px solid var(--softLine);border-radius:12px;background:var(--soft)"><small class="eyebrow" style="font-size:10px">AI score</small><div style="font-size:24px;font-weight:700;color:var(--brandText)">${s}</div></div></div>
+   <div class="row" style="margin-top:14px">${stat('DR',dr,'')}${stat('Traffic',tr,'')}${stat('Spam',sp,'')}</div></div>`).join('')}</div>
+  </div></div>`],
+ ()=>['cordaAdmin',`<aside class="side" style="background:linear-gradient(180deg,#2a1257,#1a0b38);color:#e9e3ff;border:0"><div class="logo"><div class="mark">CA</div><div><b>Corda Admin</b><small style="color:#b9a8ef">Admin console</small></div></div>
+  <nav class="nav">${['Dashboard','Users','KYC review','Workspaces','Reports','Transactions','Invoices','Subscriptions','Settings'].map((x,i)=>`<a class="${i?'':'on'}" style="color:${i?'#b9a8ef':'#fff'};${i?'':'background:rgba(255,255,255,.12)'}"><i></i>${x}</a>`).join('')}</nav></aside>
+  <div class="main"><div class="top"><span class="muted" style="font-weight:500">Corda Admin / <b style="color:var(--text)">Admin console</b></span><div class="av">AD</div></div><div class="body">
+  <div class="card" style="background:linear-gradient(110deg,#2a1257,#6d28d9);color:#fff;border:0;padding:26px"><span class="eyebrow" style="color:#d8c8ff">Admin command center</span><h1>Marketplace at a glance</h1><p style="opacity:.8;margin-top:6px">Live financial, customer, workspace and subscription signals.</p></div>
+  <div class="row">${stat('Total users','1,284','registered accounts')}${stat('Total spent','$48,210','successful payments')}${stat('Subscriptions','312','active plans')}${stat('Workspaces','540','live workspaces')}${stat('Campaigns','96','currently active')}</div>
+  <div class="row" style="flex:1"><div class="card"><span class="eyebrow">Live trend</span><h2>New users</h2>${bars([12,18,15,22,28,24,31],400,210,'#7c3aed')}</div>
+  <div class="card"><span class="eyebrow">Live trend</span><h2>Subscription growth</h2>${area([{c:'#7c3aed',v:[40,52,49,63,70,78,92]}],400,220,days)}</div>
+  <div class="card"><span class="eyebrow">Live trend</span><h2>Transaction outcomes</h2><div style="display:flex;align-items:center;gap:22px;margin-top:14px">${donut([{v:72,c:'#7c3aed'},{v:9,c:'#3b82f6'},{v:19,c:'#f59e0b'}],180)}<div style="line-height:2.2">${[['Success','#7c3aed','72'],['Failed','#3b82f6','9'],['On hold','#f59e0b','19']].map(([l,c,v])=>`<div><span class="dot" style="background:${c}"></span>${l} <b style="margin-left:12px">${v}</b></div>`).join('')}</div></div></div></div>
+  </div></div>`],
+],
+semgrades:[
+ ()=>['semgrades',`${side('semgrades',['Dashboard','Usage','History','Settings'],0,['Alex Morgan','Pro workspace'])}
+  <div class="main"><div class="top">Dashboard<div class="chips"><span class="chip b">Total domains 48</span><span class="chip b">API hits 1,206</span></div></div><div class="body">
+  <div><h1>Domain analysis</h1><p class="sub">Analyse domains and review Moz, Ahrefs and Semrush overview metrics in one place.</p></div>
+  <div class="card"><h2>Website analysis</h2><p class="sub">Paste up to 20 domains.</p><div class="mono" style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;line-height:1.8;color:var(--muted)">brightlabs.com<br>lumenmedia.co<br>pixelforge.io</div><div style="margin-top:12px"><span class="btn p">Analyze</span> <span class="btn">Clear</span></div></div>
+  <div class="card" style="flex:1"><h2>Overview</h2><div style="margin-top:10px">${table(['Domain','Moz DA','PA','Spam','Ahrefs DR','UR','Traffic','Keywords'],[[dom('brightlabs.com'),'78','64','2%','86','71','1.2M','94.1K'],[dom('lumenmedia.co'),'61','55','1%','74','58','310K','28.6K'],[dom('pixelforge.io'),'57','49','4%','71','52','122K','11.9K']])}</div></div>
+  </div></div>`],
+ ()=>['semgrades',`${side('semgrades',['Dashboard','Usage','Test analysis','Settings'],0,['Super Admin','RBAC · super-admin'])}
+  <div class="main"><div class="top">Super admin<div class="chips"><span class="chip b">7 days</span><span class="chip">15 days</span><span class="chip">30 days</span></div></div><div class="body">
+  <div><span class="eyebrow">API usage (all time)</span><h1>Paid API calls</h1><p class="sub">Live calls and cache hits across every provider.</p></div>
+  <div class="row">${stat('Total API hits','1,206','paid live calls')}${stat('Cache hits','2,418','served from cache, not billed')}${stat('Total users','64','active accounts')}${stat('Total domains','48','distinct domains analysed')}</div>
+  <div class="row">${[['Moz','#38bdf8','218','18%'],['Ahrefs','#f97316','671','56%'],['Semrush','#10b981','317','26%']].map(([n,c,v,p])=>`<div class="card stat" style="border-left:3px solid ${c}"><small>${n}</small><b>${v}</b><span>${p} of API hits</span></div>`).join('')}</div>
+  <div class="card" style="flex:1"><h2>API hits per day</h2>${area([{c:'#f97316',v:[30,42,38,61,75,68,90]},{c:'#10b981',v:[18,22,26,35,41,38,52]},{c:'#38bdf8',v:[8,12,10,18,22,19,27]}],1100,300,days)}</div>
+  </div></div>`],
+],
+sourcework:[
+ ()=>['sourcework',`${side('sourcework',['Handbook','Contracts','Research'],0,['Alex Morgan','Workspace owner'])}
+  <div class="main"><div class="top"><div><span class="eyebrow">Workspace</span><div style="font-size:18px">Handbook</div></div><div class="chips"><span class="chip">3 documents</span><span class="chip">Export data</span><span class="chip">Embed</span></div></div>
+  <div style="display:flex;flex:1;min-height:0"><div style="width:330px;border-right:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px">
+   <h2>Documents</h2><div class="card" style="border-style:dashed"><b>Feed the shredder</b><p class="sub" style="font-size:12.5px">Drop a PDF or Excel file, up to 5 MB.</p></div>
+   ${[['employee-handbook.pdf','42 passages · 1.2 MB',1],['travel-policy.pdf','18 passages · 640 KB',0],['benefits-2026.xlsx','6 sheets · 210 KB',0]].map(([n,m,on])=>`<div class="card" style="${on?'border-color:var(--brand)':''}"><b style="font-size:13.5px">${n}</b><div class="muted" style="font-size:12px;margin-top:4px">${m} ${on?'<span class="pill" style="margin-left:6px">In chat</span>':''}</div></div>`).join('')}</div>
+  <div class="body"><div><h2>Ask your documents</h2><p class="sub">Every claim is linked to its source passage.</p></div>
+   <div style="align-self:flex-end;max-width:520px" class="card"><b>How many remote days can I take each month?</b></div>
+   <div class="card" style="max-width:760px;border-color:var(--softLine)"><p style="line-height:1.7">Full-time employees can work remotely up to <b>8 days per month</b> <span class="pill">1</span>, agreed with their manager at least 48 hours ahead <span class="pill">2</span>. Remote days don't carry over to the next month <span class="pill">3</span>.</p>
+   <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">${[['1','employee-handbook.pdf · p.14','"…may work remotely for up to eight (8) days per calendar month…"'],['2','employee-handbook.pdf · p.14','"…requests must be approved by the line manager 48 hours in advance…"'],['3','employee-handbook.pdf · p.15','"…unused remote days do not roll over…"']].map(([n,s,q])=>`<div style="padding:10px 12px;border-radius:10px;background:var(--chipBg);font-size:12.5px"><span class="pill">${n}</span> <b>${s}</b> <span class="muted">${q}</span></div>`).join('')}</div></div>
+   <div style="margin-top:auto" class="card"><span class="muted">Ask about employee-handbook.pdf…</span></div></div></div></div>`],
+ ()=>['sourcework',`${side('sourcework',['Handbook','Contracts','Research'],1,['Alex Morgan','Workspace owner'])}
+  <div class="main"><div class="top"><div><span class="eyebrow">Document tools</span><div style="font-size:18px">Export extracted data</div></div><div class="chips"><span class="chip b">Checked word for word</span></div></div><div class="body">
+  <div class="row"><div class="card"><small class="muted">Document</small><h2 style="margin-top:6px">supplier-invoice-0423.pdf</h2><div style="margin-top:14px">${['Invoice number','Invoice date','Supplier','Total amount','Due date','VAT number'].map(t=>`<span class="tag" style="border-color:var(--softLine);color:var(--brandText)">✓ ${t}</span>`).join('')}</div><div style="margin-top:12px"><span class="btn p">Extract fields</span></div></div>
+  <div class="card"><small class="muted">Embed this assistant</small><h2 style="margin-top:6px">One line on any website</h2><div class="mono" style="margin-top:12px;padding:14px;border-radius:10px;background:var(--chipBg);font-size:12.5px;line-height:1.7">&lt;script src="https://sourcework.app/widget.js"<br>&nbsp;&nbsp;data-key="pk_demo_xxxxxxxx"&gt;&lt;/script&gt;</div><p class="sub" style="font-size:12.5px">20 questions per visitor an hour · sources under answers</p></div></div>
+  <div class="card" style="flex:1"><h2>Extracted values</h2><p class="sub">Each value is verified against the document before export.</p><div style="margin-top:10px">${table(['Field','Value','Source','Check'],[['Invoice number','INV-2026-0423','p.1','<span class="pill g">Matched</span>'],['Invoice date','14 Mar 2026','p.1','<span class="pill g">Matched</span>'],['Supplier','Acme Office Supplies Ltd','p.1','<span class="pill g">Matched</span>'],['Total amount','€4,860.00','p.2','<span class="pill g">Matched</span>'],['Due date','13 Apr 2026','p.2','<span class="pill g">Matched</span>']])}</div>
+  <div style="margin-top:14px"><span class="btn p">Download Excel</span> <span class="btn">Download PDF</span></div></div>
+  </div></div>`],
+],
+jobTracker:[
+ ()=>['jobTracker',`${side('jobTracker',['Jobs','Email','Tracker','Resume','Preferences','Settings'],0,['Alex Morgan','Full stack · Remote'])}
+  <div class="main"><div class="top">Jobs<div class="chips"><span class="chip b">Every step approved by you</span></div></div><div class="body">
+  <div><h1>Jobs</h1><p class="sub">Jobs that match your roles, places and skills, scored by AI. Tick the ones you want and apply in one go.</p></div>
+  <div class="row">${stat('New jobs today','95','matched to you',1)}${stat('To review','12','applications')}${stat('Emails to send','25','drafted by AI',1)}${stat('New replies','4','from HR')}${stat('At interview','2','this week')}</div>
+  <div class="card" style="flex:1;display:flex;gap:26px"><div style="flex:1.3"><div style="display:flex;gap:14px;align-items:center"><div class="mark" style="width:48px;height:48px;font-size:18px">79</div><div><h2>Senior Full Stack Engineer (MERN)</h2><div class="muted" style="margin-top:4px">Lumen Labs · Bengaluru · ₹18–24 LPA · Posted 2 days ago</div></div></div>
+   <div class="card hero" style="margin-top:18px"><b>Tailor your resume to this job</b><p class="sub">AI reads the job description, works its keywords into your real experience, fact-checks every change and builds a clean PDF.</p><div style="margin-top:12px"><span class="btn p">Tailor resume</span></div></div></div>
+   <div style="flex:1"><b>Why it scores 79</b><div style="margin-top:14px;display:flex;flex-direction:column;gap:14px">${[['Skills',36,40],['Role',12,15],['Experience',14,15],['Location',9,15],['Salary',8,15]].map(([l,v,m])=>`<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>${l}</span><span class="muted">${v}/${m}</span></div><div class="bar" style="margin-top:6px"><i style="width:${v/m*100}%"></i></div></div>`).join('')}</div>
+   <div style="margin-top:18px;display:flex;gap:10px"><span class="btn p">Apply on the job page</span><span class="btn">I applied here</span></div></div></div>
+  </div></div>`],
+ ()=>['jobTracker',`${side('jobTracker',['Jobs','Email','Tracker','Resume','Preferences','Settings'],1,['Alex Morgan','Full stack · Remote'])}
+  <div class="main"><div class="top">Email<div class="chips"><span class="chip">Sending from alex@example.com</span></div></div><div class="body">
+  <div><h1>Email</h1><p class="sub">Email HR at companies with jobs that fit you. AI writes each email; nothing is sent until you press Send.</p></div>
+  <div class="row">${stat('Sent in the last 24 hours','6 / 20','goal 10 a day',1)}${stat('Ready to send','25','reviewed drafts')}${stat('Streak','4 days','in a row')}</div>
+  <div class="row" style="flex:1"><div class="card" style="flex:1.2">${table(['Company','Role','Contact','Status'],[['Lumen Labs','Full Stack Engineer','hr@lumenlabs.example','<span class="pill g">Ready</span>'],['Pixelforge','MERN Developer','careers@pixelforge.example','<span class="pill g">Ready</span>'],['Orbit Growth','Backend Engineer','jobs@orbit.example','<span class="pill y">Draft</span>'],['Brightlabs','Node.js Developer','talent@brightlabs.example','<span class="pill n">Emailed</span>'],['Northwind','React Engineer','hiring@northwind.example','<span class="pill g">Ready</span>']])}</div>
+  <div class="card"><small class="muted">Draft · Lumen Labs</small><h2 style="margin-top:6px">Full Stack Engineer application</h2><p style="margin-top:14px;line-height:1.75;color:var(--muted)">Hi Priya,<br><br>I saw the Full Stack Engineer opening at Lumen Labs. Over the last three years I've shipped MERN SaaS products with subscription billing, RBAC and AI features built on Gemini and OpenAI…<br><br>Best,<br>Alex</p><div style="margin-top:16px"><span class="btn p">Send</span> <span class="btn">Edit</span></div></div></div>
+  </div></div>`],
+],
+activityTime:[
+ ()=>['activityTime',`${side('activityTime',['Dashboard','Activities','Bookings','Sessions','Payments','Customers','Settings'],1,['Riverside Arts','Provider'])}
+  <div class="main"><div class="top">Activities<div class="chips"><span class="chip b">Summer term 2026</span></div></div><div class="body">
+  <div><h1>Book an activity</h1><p class="sub">Camps, classes and workshops beyond school, with flexible payment options.</p></div>
+  <div class="row" style="flex:1"><div class="grid2" style="flex:1.6">${[['Musical theatre camp','Ages 8–12 · Mon–Fri · 9:00–15:00','€120','12 of 20 places left'],['Junior swim club','Ages 6–9 · Saturdays · 10:00','€85','4 of 12 places left'],['Drama workshop','Ages 10–14 · Wednesdays · 17:00','€60','9 of 16 places left'],['Ballet beginners','Ages 5–7 · Tuesdays · 16:30','€70','Waitlist open']].map(([n,d,p,l])=>`<div class="card"><div style="height:90px;border-radius:12px;background:linear-gradient(120deg,var(--soft),#0b223922)"></div><h2 style="margin-top:12px">${n}</h2><div class="muted" style="font-size:12.5px;margin-top:4px">${d}</div><div style="display:flex;justify-content:space-between;margin-top:12px;align-items:center"><b style="font-size:18px">${p}</b><span class="pill">${l}</span></div></div>`).join('')}</div>
+  <div class="card"><h2 style="color:var(--brandText)">Booking options</h2><p class="sub">Musical theatre camp · 1 child</p>
+   <div class="card" style="margin-top:14px;border-color:var(--brand)"><b>Pay in full</b><div class="muted" style="font-size:12.5px;margin-top:4px">Pay the total €120 and you're all set.</div></div>
+   <div class="card" style="margin-top:10px"><b>Pay part now, part later</b><div class="muted" style="font-size:12.5px;margin-top:4px">Pay €50 today and €70 before the camp starts.</div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:18px;font-weight:600"><span>Total today</span><span style="color:var(--brandText)">€120.00</span></div><div style="margin-top:14px"><span class="btn p" style="width:100%">Confirm booking</span></div></div></div>
+  </div></div>`],
+ ()=>['activityTime',`${side('activityTime',['Dashboard','Activities','Bookings','Sessions','Payments','Customers','Settings'],0,['Riverside Arts','Provider'])}
+  <div class="main"><div class="top">Dashboard<div class="chips"><span class="chip">Today, 9 sessions</span></div></div><div class="body">
+  <div><h1>Good morning, Riverside Arts</h1><p class="sub">Bookings, payments, reminders and sign-in sheets in one place.</p></div>
+  <div class="row">${stat('Bookings this week','148','+12% on last week',1)}${stat('Revenue this month','€9,420','part payments included',1)}${stat('Reminders sent','312','email and SMS')}${stat('Overbooking prevented','7','capacity checks')}</div>
+  <div class="row" style="flex:1"><div class="card" style="flex:1.4"><h2>Today's sessions</h2><div style="margin-top:10px">${table(['Time','Activity','Group','Booked','Sign-in'],[['09:00','Musical theatre camp','Ages 8–12','18 / 20','<span class="pill g">Open</span>'],['10:00','Junior swim club','Ages 6–9','12 / 12','<span class="pill y">Full</span>'],['16:30','Ballet beginners','Ages 5–7','10 / 14','<span class="pill n">Later</span>'],['17:00','Drama workshop','Ages 10–14','14 / 16','<span class="pill n">Later</span>']])}</div></div>
+  <div class="card"><h2>Bookings per day</h2>${bars([18,24,21,30,26,34,19],420,280,'#d6246e')}</div></div>
+  </div></div>`],
+],
+howzy:[
+ ()=>['howzy',`${side('howzy',['Discover','Messages','Bookings','Reviews','My profile'],0,['Alex Morgan','Homeowner · Subscriber'])}
+  <div class="main"><div class="top">Discover<div class="chips"><span class="chip b">Homeowner</span><span class="chip">Sitter</span><span class="chip">Flight Buddy</span></div></div><div class="body">
+  <div><h1>Find a trusted sitter</h1><p class="sub">A safe, local community for house-sitting, pet-sitting and pet flight escorts. Free to join.</p></div>
+  <div class="row">${[['House & pet sitter','Maya R.','Lisbon · 4.9 ★ · 38 stays','Loves dogs and cats, works remotely'],['Pet sitter','Daniel K.','Porto · 5.0 ★ · 21 stays','Experienced with senior pets'],['Flight Buddy','Sara L.','Lisbon → London · 4.8 ★','Flying 12 Jun, can escort a small dog']].map(([r,n,m,d])=>`<div class="card"><div style="height:150px;border-radius:12px;background:linear-gradient(135deg,var(--soft),#f59e0b22)"></div><span class="pill" style="margin-top:12px">${r}</span><h2 style="margin-top:8px">${n}</h2><div class="muted" style="font-size:12.5px;margin-top:4px">${m}</div><p class="sub" style="font-size:13px">${d}</p><div style="margin-top:12px;display:flex;gap:8px"><span class="btn p">Message</span><span class="btn">View profile</span></div></div>`).join('')}</div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>Away 10–24 June?</b><div class="muted" style="margin-top:4px">Post your dates and sitters near you can apply.</div></div><span class="btn p">Post a sit</span></div>
+  </div></div>`],
+ ()=>['howzy',`${side('howzy',['Discover','Messages','Bookings','Reviews','My profile'],1,['Alex Morgan','Homeowner · Subscriber'])}
+  <div class="main"><div class="top">Messages<div class="chips"><span class="chip b">Subscriber</span></div></div>
+  <div style="display:flex;flex:1;min-height:0"><div style="width:320px;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:8px">${[['Maya R.','Sounds great, see you on the 10th!',1],['Sara L.','I can take Bruno on the 12th flight',0],['Daniel K.','Thanks for the review!',0]].map(([n,m,on])=>`<div class="card" style="${on?'border-color:var(--brand);background:var(--soft)':''}"><b>${n}</b><div class="muted" style="font-size:12.5px;margin-top:4px">${m}</div></div>`).join('')}</div>
+  <div class="body"><div class="card hero"><b>Booking request · 10–24 June</b><div class="muted" style="margin-top:4px">House and pet sit · 2 dogs · Lisbon</div><div style="margin-top:10px"><span class="pill g">Confirmed</span></div></div>
+  ${[['Maya R.','Hi! I’d love to look after Bruno and Luna. I work remotely and I’m home most of the day.',0],['You','Perfect. They need a walk morning and evening, and Luna takes medicine at 8 pm.',1],['Maya R.','No problem at all. Sounds great, see you on the 10th!',0]].map(([n,m,me])=>`<div style="align-self:${me?'flex-end':'flex-start'};max-width:560px;padding:14px 16px;border-radius:14px;background:${me?'var(--brand)':'var(--panel)'};color:${me?'#fff':'var(--text)'};border:1px solid ${me?'transparent':'var(--line)'}"><b style="font-size:12px;opacity:.75">${n}</b><div style="margin-top:4px;line-height:1.55">${m}</div></div>`).join('')}
+  <div class="card" style="margin-top:auto"><span class="muted">Write a message…</span></div></div></div></div>`],
+],
+visionCompass:[
+ ()=>['visionCompass',`${side('visionCompass',['Assessment','Report','Career paths','Plan'],1,['Alex Morgan','Student'])}
+  <div class="main"><div class="top">Career report<div class="chips"><span class="chip b">Powered by Gemini</span></div></div><div class="body">
+  <div><span class="eyebrow">Assessment complete</span><h1>Your career guidance report</h1><p class="sub">Built from your aptitude, interest and personality test results.</p></div>
+  <div class="row" style="flex:1"><div class="card"><h2>Your strengths</h2><div style="margin-top:16px;display:flex;flex-direction:column;gap:16px">${[['Logical reasoning',88],['Problem solving',84],['Creativity',72],['Communication',66],['Leadership',58]].map(([l,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>${l}</span><span class="muted">${v}</span></div><div class="bar" style="margin-top:6px"><i style="width:${v}%"></i></div></div>`).join('')}</div></div>
+  <div class="card" style="flex:1.4"><h2>Recommended paths</h2><div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">${[['Software engineering','94% match','Strong reasoning and problem-solving profile'],['Data science','89% match','High analytical and pattern-recognition scores'],['Product design','76% match','Creativity paired with user empathy']].map(([n,m,d])=>`<div class="card"><div style="display:flex;justify-content:space-between"><b>${n}</b><span class="pill">${m}</span></div><div class="muted" style="font-size:12.5px;margin-top:6px">${d}</div></div>`).join('')}</div><div style="margin-top:14px"><span class="btn p">Build my 12-month plan</span></div></div></div>
+  </div></div>`],
+],
+};
+const q=new URLSearchParams(location.search);const [k,html]=SHOTS[q.get('p')][+(q.get('s')||0)]();theme(k);document.getElementById('w').innerHTML=html;
+window.SHOT_COUNTS=Object.fromEntries(Object.entries(SHOTS).map(([a,b])=>[a,b.length]));
+</script>
+</body>
+</html>
