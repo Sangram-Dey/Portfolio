@@ -3,6 +3,7 @@ import { ScrollControls } from '@react-three/drei';
 import { Color, Fog } from 'three';
 import { CameraRig } from './CameraRig';
 import { Road } from './Road';
+import { Rider } from './Rider';
 
 /** The 3D journey. The canvas fills its fixed parent; R3F's ResizeObserver picks up a late size (e.g. a hidden pane). */
 export function Experience() {
@@ -20,6 +21,7 @@ export function Experience() {
         <ScrollControls pages={12} damping={0.2}>
           <CameraRig />
           <Road />
+          <Rider />
         </ScrollControls>
       </Canvas>
     </div>
