@@ -18,6 +18,16 @@ export function riderPose(p: number): { position: Vector3; tangent: Vector3 } {
   return { position: road.getPointAt(u), tangent: road.getTangentAt(u).normalize() };
 }
 
+/** A spot `side` units to the right of the road at progress p (negative = left), lifted by `lift`, with a yaw that faces the road. */
+export function besideRoad(p: number, side: number, lift = 0): { position: Vector3; yaw: number } {
+  const { position, tangent } = riderPose(p);
+  const right = tangent.clone().cross(new Vector3(0, 1, 0)).normalize();
+  return {
+    position: position.addScaledVector(right, side).add(new Vector3(0, lift, 0)),
+    yaw: Math.atan2(-right.x * Math.sign(side || 1), -right.z * Math.sign(side || 1)),
+  };
+}
+
 /** Camera offset in the rider's frame: x right, y up, z behind. */
 export const CAMERA_KEYS: { p: number; offset: [number, number, number]; lookAhead: number }[] = [
   { p: 0, offset: [0, 2.2, 7], lookAhead: 6 },

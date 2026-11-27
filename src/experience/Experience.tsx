@@ -4,6 +4,7 @@ import { Color, Fog } from 'three';
 import { CameraRig } from './CameraRig';
 import { Road } from './Road';
 import { Rider } from './Rider';
+import { Chapters } from './chapters/Chapters';
 
 /** The 3D journey. The canvas fills its fixed parent; R3F's ResizeObserver picks up a late size (e.g. a hidden pane). */
 export function Experience() {
@@ -22,6 +23,7 @@ export function Experience() {
           <CameraRig />
           <Road />
           <Rider />
+          <Chapters />
         </ScrollControls>
       </Canvas>
     </div>

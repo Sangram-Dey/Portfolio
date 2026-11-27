@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CAMERA_KEYS, riderPose, road, skyAt } from './path';
+import { besideRoad, CAMERA_KEYS, riderPose, road, skyAt } from './path';
 
 describe('riderPose', () => {
   it('sits on the road at both ends', () => {
@@ -10,6 +10,20 @@ describe('riderPose', () => {
   it('clamps progress and returns a unit tangent', () => {
     expect(riderPose(2).position.distanceTo(road.getPointAt(1))).toBeLessThan(1e-6);
     expect(riderPose(0.5).tangent.length()).toBeCloseTo(1);
+  });
+});
+
+describe('besideRoad', () => {
+  it('sits `side` units off the road, at road height plus lift', () => {
+    const { position } = besideRoad(0.5, 6, 1);
+    const onRoad = road.getPointAt(0.5);
+    expect(Math.hypot(position.x - onRoad.x, position.z - onRoad.z)).toBeCloseTo(6);
+    expect(position.y).toBeCloseTo(onRoad.y + 1);
+  });
+
+  it('puts negative sides on the other side', () => {
+    const l = besideRoad(0.3, -5).position, r = besideRoad(0.3, 5).position;
+    expect(l.distanceTo(r)).toBeCloseTo(10);
   });
 });
 
