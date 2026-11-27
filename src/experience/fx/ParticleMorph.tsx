@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { BufferAttribute, BufferGeometry, Color, Mesh, MeshBasicMaterial, ShaderMaterial, Vector3 } from 'three';
-import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
+import { BufferAttribute, BufferGeometry, Color, ShaderMaterial } from 'three';
+import { sampleCached } from './sampleCache';
 import { useJourney } from '../store';
 import { morphT } from './morph';
 
@@ -30,22 +30,9 @@ void main() {
   gl_FragColor = vec4(mix(uA, uB, vT), (1.0 - smoothstep(0.0, 0.5, d)) * uAlpha);
 }`;
 
-function sample(geometry: BufferGeometry, count: number) {
-  const sampler = new MeshSurfaceSampler(new Mesh(geometry, new MeshBasicMaterial())).build();
-  const out = new Float32Array(count * 3);
-  const v = new Vector3();
-  for (let i = 0; i < count; i++) {
-    sampler.sample(v);
-    out.set([v.x, v.y, v.z], i * 3);
-  }
-  return out;
-}
-
-const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
  * Points sampled from `from` that flow into the shape of `to` as progress crosses `boundary`.
- * Visible only around the boundary; with reduced motion it cross-fades without the drift.
+ * Visible only around the boundary. Transitions skips it entirely for reduced-motion visitors.
  */
 export function ParticleMorph({ from, to, boundary, colors, count }: {
   from: BufferGeometry; to: BufferGeometry; boundary: number; colors: [string, string]; count: number;
@@ -55,16 +42,21 @@ export function ParticleMorph({ from, to, boundary, colors, count }: {
   // Build the material here so useFrame mutates the exact uniforms the GPU program reads.
   const { geometry, material, uniforms } = useMemo(() => {
     const g = new BufferGeometry();
-    g.setAttribute('position', new BufferAttribute(sample(from, count), 3));
-    g.setAttribute('aB', new BufferAttribute(sample(to, count), 3));
+    g.setAttribute('position', new BufferAttribute(sampleCached(from, count), 3));
+    g.setAttribute('aB', new BufferAttribute(sampleCached(to, count), 3));
     g.setAttribute('aR', new BufferAttribute(Float32Array.from({ length: count }, Math.random), 1));
     const uniforms = {
-        uT: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 0 }, uSize: { value: 70 * dpr }, uDrift: { value: reduceMotion ? 0 : 1 },
+        uT: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 0 }, uSize: { value: 70 * dpr }, uDrift: { value: 1 },
         uA: { value: new Color(ca) }, uB: { value: new Color(cb) },
     };
     const material = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false });
     return { geometry: g, material, uniforms };
   }, [from, to, count, ca, cb, dpr]);
+  // R3F can't dispose a geometry/material passed as props on a Points, so free the GPU buffers ourselves.
+  useEffect(() => () => {
+    geometry.dispose();
+    material.dispose();
+  }, [geometry, material]);
 
   useFrame(({ clock }) => {
     const p = useJourney.getState().progress;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sangramdey.dev/sitemap.xml
+Sitemap: https://sangram-dey.github.io/Portfolio/sitemap.xml

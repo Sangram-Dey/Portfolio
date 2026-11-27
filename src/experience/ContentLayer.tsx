@@ -32,10 +32,10 @@ const BODY: Record<ChapterId, React.ReactNode> = {
   lab: products('personal'),
   arrival: (
     <ul>
-      <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-      <li><a href={SOCIAL_LINKS.github}>GitHub</a></li>
-      <li><a href={SOCIAL_LINKS.linkedin}>LinkedIn</a></li>
-      <li><a href={profile.resumePath}>Resume (PDF)</a></li>
+      <li><a tabIndex={-1} href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      <li><a tabIndex={-1} href={SOCIAL_LINKS.github}>GitHub</a></li>
+      <li><a tabIndex={-1} href={SOCIAL_LINKS.linkedin}>LinkedIn</a></li>
+      <li><a tabIndex={-1} href={profile.resumePath}>Resume (PDF)</a></li>
     </ul>
   ),
 };

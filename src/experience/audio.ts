@@ -83,6 +83,24 @@ export function tick() {
   o.stop(ctx.currentTime + 0.05);
 }
 
+/** Tick when the 50 ms bucket changes to a multiple of 3 — once per bucket, not on every frame inside it. */
+export const shouldTick = (prev: number, bucket: number) => bucket !== prev && bucket % 3 === 0;
+
+/** Stop all sound and release the AudioContext (leaving the journey). */
+export function disposeAudio() {
+  ctx?.close();
+  ctx = null;
+  pad = null;
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend();
+    else ctx.resume();
+  });
+}
+
 /** Mute/unmute after start (the toggle in the HUD). */
 export function setMuted(muted: boolean) {
   if (ctx) master.gain.setTargetAtTime(muted ? 0 : 0.25, ctx.currentTime, 0.1);

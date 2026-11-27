@@ -6,7 +6,7 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 
 const NAV_OFFSET = -80;
@@ -20,7 +20,6 @@ const ScrollContext = createContext<ScrollContextValue | null>(null);
 
 export function ScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
-  const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
@@ -69,18 +68,13 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (location.pathname !== '/') {
-        navigate(`/#${id}`);
-        return;
-      }
-
-      scrollTo(`#${id}`);
+      // the anchor isn't on this page: stay put rather than navigating into the 3D journey at '/'
     },
-    [location.pathname, navigate, scrollTo, scrollToTop]
+    [scrollTo, scrollToTop]
   );
 
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return;
+    if (!location.hash) return;
 
     const id = location.hash.replace('#', '');
     const timer = window.setTimeout(() => {

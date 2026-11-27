@@ -36,7 +36,8 @@ describe('content matches the 2026 resume', () => {
 describe('only dummy shots ship', () => {
   it('public/ has no real screenshots', () => {
     expect(existsSync('public/screens')).toBe(false);
-    const real = readdirSync('design/reference/screens', { recursive: true }).map(String);
+    // design/reference is git-ignored, so on a fresh clone/CI there is nothing to compare against
+    const real = existsSync('design/reference/screens') ? readdirSync('design/reference/screens', { recursive: true }).map(String) : [];
     const shipped = readdirSync('public', { recursive: true }).map(String);
     const leaked = shipped.filter((f) => real.some((r) => r.split(/[\\/]/).pop() === f.split(/[\\/]/).pop()));
     expect(leaked).toEqual([]);
