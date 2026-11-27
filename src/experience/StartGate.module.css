@@ -1,0 +1,99 @@
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(1200px 700px at 50% 30%, #f4f7fb, #dfe6ef 70%, #cfd8e3);
+  color: #14202e;
+  font-family: Inter, system-ui, sans-serif;
+  text-align: center;
+  padding: 2rem;
+}
+
+.name {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.role {
+  margin: 0;
+  color: #52627a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.progress {
+  width: min(320px, 70vw);
+  height: 2px;
+  background: rgba(20, 32, 46, 0.12);
+  margin: 1.5rem 0;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: #ff8a3d;
+  transition: width 0.3s;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.start {
+  padding: 0.95rem 2.2rem;
+  border-radius: 999px;
+  border: 0;
+  background: #14202e;
+  color: #fff;
+  font: 600 1rem Inter, system-ui, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.start:disabled {
+  opacity: 0.45;
+  cursor: progress;
+}
+
+.start:focus-visible,
+.classic:focus-visible,
+.sound input:focus-visible {
+  outline: 2px solid #ff8a3d;
+  outline-offset: 3px;
+}
+
+.sound {
+  font-size: 0.9rem;
+  color: #52627a;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.classic {
+  background: none;
+  border: 0;
+  color: #52627a;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reason {
+  max-width: 420px;
+  color: #52627a;
+  margin: 0;
+}

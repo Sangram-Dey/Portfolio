@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://sangram-dey.github.io/Portfolio/';
 
 export const SEO = {
-  title: 'Sangram Dey — Full Stack Developer',
+  title: 'Sangram Dey — Full Stack Engineer (MERN · AI)',
   description:
     'Full Stack Developer with 3+ years building scalable web applications using React.js, Node.js, Express, MongoDB, PostgreSQL, and REST APIs. Enterprise SaaS, Stripe, PayPal, OpenPix, AWS S3 & OpenAI.',
   keywords: [
@@ -27,7 +27,7 @@ export const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Sangram Dey',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: 'Full Stack Engineer',
   url: SITE_URL,
   email: 'sangrambktpc17@gmail.com',
   sameAs: [

@@ -10,9 +10,10 @@ import { Particles } from './components/layout/Particles';
 import { LoadingScreen } from './components/layout/LoadingScreen';
 import { ScrollProvider } from './context/ScrollContext';
 import { Home } from './pages/Home';
+import { Journey } from './pages/Journey';
 import { NotFound } from './pages/NotFound';
 
-function AppContent() {
+function Classic() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -33,10 +34,7 @@ function AppContent() {
           <Particles />
           <Navbar />
           <main id="main-content">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Home />
           </main>
           <Footer />
           <BackToTop />
@@ -49,9 +47,18 @@ function AppContent() {
 export default function App() {
   return (
     <BrowserRouter basename="/Portfolio">
-      <ScrollProvider>
-        <AppContent />
-      </ScrollProvider>
+      <Routes>
+        <Route path="/" element={<Journey />} />
+        <Route
+          path="/classic"
+          element={
+            <ScrollProvider>
+              <Classic />
+            </ScrollProvider>
+          }
+        />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </BrowserRouter>
   );
 }
