@@ -4,6 +4,7 @@ import { useScroll } from '@react-three/drei';
 import { Color, Vector3, type AmbientLight, type DirectionalLight, type Fog } from 'three';
 import { cameraKeyAt, riderPose, skyAt } from './path';
 import { useJourney } from './store';
+import { setEngineSpeed } from './audio';
 
 const UP = new Vector3(0, 1, 0);
 const target = new Vector3();
@@ -26,6 +27,7 @@ export function CameraRig() {
     const prev = useJourney.getState().progress;
     const p = first.current ? raw : prev + (raw - prev) * (1 - Math.exp(-dt * 5));
     if (Math.abs(p - prev) > 1e-4) setProgress(p);
+    setEngineSpeed(Math.abs(p - prev) / Math.max(dt, 1e-3));
 
     const { position, tangent } = riderPose(p);
     const { offset, lookAhead } = cameraKeyAt(p);

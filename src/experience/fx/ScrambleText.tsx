@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Text } from '@react-three/drei';
 import { scramble } from '../scramble';
+import { tick } from '../audio';
 
 const DURATION = 0.6;
 
@@ -29,6 +30,7 @@ export function ScrambleText({ text, position, size = 0.6, color = '#14202e', ac
     if (t0.current < 0) t0.current = clock.elapsedTime;
     const t = (clock.elapsedTime - t0.current) / DURATION;
     setShown(scramble(text, t, Math.floor(clock.elapsedTime * 20)));
+    if (Math.floor(clock.elapsedTime * 20) % 3 === 0) tick();
     if (t >= 1) t0.current = null;
   });
 
