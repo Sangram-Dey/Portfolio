@@ -25,3 +25,4 @@ dist-ssr
 
 # real product screenshots (contain private data), never deploy or commit
 design/reference/
+.superpowers/
