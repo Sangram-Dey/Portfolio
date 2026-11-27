@@ -11,7 +11,7 @@ export interface Project {
   gradient: string;
 }
 
-const shots = (id: Project['id'], n: number) => Array.from({ length: n }, (_, i) => `shots/${id}-${i + 1}.png`);
+const shots = (id: Project['id'], n: number) => Array.from({ length: n }, (_, i) => `shots/${id}-${i + 1}.webp`);
 
 export const projects: Project[] = [
   {

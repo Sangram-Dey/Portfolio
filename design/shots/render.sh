@@ -16,3 +16,10 @@ for spec in corda:3 semgrades:2 sourcework:2 jobTracker:2 activityTime:2 howzy:2
     echo "$f"
   done
 done
+# WebP at quality 85 keeps text crisp at roughly a third of the PNG size.
+python -c "
+import glob,os
+from PIL import Image
+for f in glob.glob('$OUT/*.png'):
+    Image.open(f).convert('RGB').save(f[:-4]+'.webp','WEBP',quality=85,method=6); os.remove(f)
+"
