@@ -51,6 +51,7 @@ export function ParticleMorph({ from, to, boundary, colors, count }: {
   from: BufferGeometry; to: BufferGeometry; boundary: number; colors: [string, string]; count: number;
 }) {
   const dpr = useThree((s) => s.viewport.dpr);
+  const [ca, cb] = colors; // by value: callers pass a fresh array each render
   // Build the material here so useFrame mutates the exact uniforms the GPU program reads.
   const { geometry, material, uniforms } = useMemo(() => {
     const g = new BufferGeometry();
@@ -59,11 +60,11 @@ export function ParticleMorph({ from, to, boundary, colors, count }: {
     g.setAttribute('aR', new BufferAttribute(Float32Array.from({ length: count }, Math.random), 1));
     const uniforms = {
         uT: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 0 }, uSize: { value: 70 * dpr }, uDrift: { value: reduceMotion ? 0 : 1 },
-        uA: { value: new Color(colors[0]) }, uB: { value: new Color(colors[1]) },
+        uA: { value: new Color(ca) }, uB: { value: new Color(cb) },
     };
     const material = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false });
     return { geometry: g, material, uniforms };
-  }, [from, to, count, colors[0], colors[1], dpr]); // colors by value: callers pass a fresh array each render
+  }, [from, to, count, ca, cb, dpr]);
 
   useFrame(({ clock }) => {
     const p = useJourney.getState().progress;

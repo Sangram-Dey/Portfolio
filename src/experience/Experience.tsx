@@ -6,6 +6,7 @@ import { Road } from './Road';
 import { Rider } from './Rider';
 import { Chapters } from './chapters/Chapters';
 import { Transitions } from './fx/Transitions';
+import { Effects } from './Effects';
 
 /** The 3D journey. The canvas fills its fixed parent; R3F's ResizeObserver picks up a late size (e.g. a hidden pane). */
 export function Experience() {
@@ -27,6 +28,7 @@ export function Experience() {
           <Chapters />
           <Transitions />
         </ScrollControls>
+        <Effects />
       </Canvas>
     </div>
   );
