@@ -4,34 +4,33 @@ export interface ExperienceItem {
   role: string;
   duration: string;
   location: string;
-  type: 'full-time' | 'contract' | 'freelance';
+  current?: boolean;
   achievements: string[];
   technologies: string[];
 }
 
 export const experiences: ExperienceItem[] = [
   {
-    id: 'exp-1',
+    id: 'viacon',
     company: 'Viacon',
-    role: 'MERN Stack Developer',
+    role: 'Full Stack Developer',
     duration: 'Dec 2025 — Present',
     location: 'Kolkata, West Bengal',
-    type: 'full-time',
+    current: true,
     achievements: [
-      'Corda: built NestJS and PostgreSQL (TypeORM) services that analyse a site, its niche, Domain Authority, Domain Rating and competitors to recommend SEO growth opportunities.',
+      'Corda: built NestJS services that analyse a site, its niche, Domain Authority, Domain Rating and competitors to recommend SEO growth opportunities.',
       'Corda: built niche-site campaign workflows with automated progress tracking, PayPal subscription billing with plan-based access, and an admin activity dashboard.',
       'Semgrades: built a React, Node.js, MongoDB and SQLite app reporting any domain’s traffic and SEO metrics, with admin and super-admin RBAC.',
       'Vision Compass: built Gemini-powered analysis that turns assessment results into career guidance reports.',
     ],
-    technologies: ['NestJS', 'PostgreSQL', 'React', 'Node.js', 'MongoDB', 'PayPal', 'Gemini', 'shadcn/ui'],
+    technologies: ['NestJS', 'React', 'Node.js', 'MongoDB', 'PayPal', 'Gemini', 'shadcn/ui'],
   },
   {
-    id: 'exp-2',
+    id: 'bitcanny',
     company: 'Bitcanny Technology Pvt. Ltd.',
     role: 'Associate Software Engineer',
     duration: 'Sep 2022 — Dec 2025',
     location: 'Kolkata, West Bengal',
-    type: 'full-time',
     achievements: [
       'Developed Howzy, a home and pet sitting marketplace with bookings, in-app messaging and reviews, live with real customers.',
       'Developed Activity Time, a booking platform with dynamic scheduling, live with real customers.',
@@ -42,3 +41,9 @@ export const experiences: ExperienceItem[] = [
     technologies: ['React', 'Redux', 'Node.js', 'Express', 'MongoDB', 'Stripe', 'OpenPix', 'AWS S3'],
   },
 ];
+
+export const education = {
+  degree: 'B.Tech in Computer Science & Engineering',
+  school: 'Sister Nivedita University',
+  duration: '2019 — 2023',
+};

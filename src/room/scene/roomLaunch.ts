@@ -1,0 +1,4 @@
+import type { Texture } from 'three';
+
+/** Shared room state, kept apart from LaptopScene so the page can use it without loading the 3D room. */
+export const roomLaunch = { screen: null as Texture | null, /** warm red→amber RGB to match the gold showcase (/launch, /portfolio) */ warm: false, /** /portfolio: the main monitor types its about card out */ typeCard: false, /** /portfolio's ending: screens, then lights, switch off one by one (1 on → 0 off); null = follow the boot */ power: null as { screens: number; lights: number } | null, /** /portfolio: the room's background light (ceiling, window, lamps, ambience, reflections) follows the power too, so it starts and ends in the dark */ dark: false, /** that background light this frame, 0..1 (DeskSetup writes it, the room reads it) */ ambience: 1, /** /portfolio: the guide is speaking (his voice), so his head moves as he talks */ speaking: false };

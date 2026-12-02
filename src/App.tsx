@@ -1,64 +1,21 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { ScrollProgress } from './components/layout/ScrollProgress';
-import { BackToTop } from './components/layout/BackToTop';
-import { CursorGlow } from './components/layout/CursorGlow';
-import { Particles } from './components/layout/Particles';
-import { LoadingScreen } from './components/layout/LoadingScreen';
-import { ScrollProvider } from './context/ScrollContext';
-import { Home } from './pages/Home';
-import { Journey } from './pages/Journey';
+import { lazy, Suspense } from 'react';
 import { NotFound } from './pages/NotFound';
 
-function Classic() {
-  const [isLoading, setIsLoading] = useState(true);
+// three.js + GSAP load as their own chunk
+const Portfolio = lazy(() => import('./pages/Portfolio').then((m) => ({ default: m.Portfolio })));
+const fallback = <div style={{ position: 'fixed', inset: 0, background: '#0d0b0a' }} aria-busy="true" />;
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1800);
-    return () => clearTimeout(timer);
-  }, []);
+const BASE = import.meta.env.BASE_URL; // '/Portfolio/' on GitHub Pages, '/' on Vercel
 
-  return (
-    <>
-      <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen isLoading={isLoading} key="loader" />}
-      </AnimatePresence>
-
-      {!isLoading && (
-        <>
-          <ScrollProgress />
-          <CursorGlow />
-          <Particles />
-          <Navbar />
-          <main id="main-content">
-            <Home />
-          </main>
-          <Footer />
-          <BackToTop />
-        </>
-      )}
-    </>
-  );
+/** The site has one page, so a router is not needed: the home path shows it, anything else is a 404. */
+export function pageOf(pathname: string): 'home' | 'missing' {
+  const path = pathname.slice(BASE.length - 1).replace(/\/+$/, '').toLowerCase();
+  return ['', '/index.html', '/portfolio'].includes(path) ? 'home' : 'missing';
 }
 
 export default function App() {
-  return (
-    <BrowserRouter basename="/Portfolio">
-      <Routes>
-        <Route path="/" element={<Journey />} />
-        <Route
-          path="/classic"
-          element={
-            <ScrollProvider>
-              <Classic />
-            </ScrollProvider>
-          }
-        />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
-  );
+  if (pageOf(location.pathname) === 'missing') return <NotFound />;
+  // the old /portfolio link keeps working, but the address bar shows the real home
+  if (location.pathname !== BASE) history.replaceState(null, '', BASE + location.search + location.hash);
+  return <Suspense fallback={fallback}><Portfolio /></Suspense>;
 }

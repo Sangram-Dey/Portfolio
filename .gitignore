@@ -26,3 +26,6 @@ dist-ssr
 # real product screenshots (contain private data), never deploy or commit
 design/reference/
 .superpowers/
+
+# extracted 3D asset packs (source material, ~500MB); only optimised picks go to public/frontier/assets
+asset-source/

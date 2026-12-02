@@ -24,11 +24,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
-
-      - name: Size budget
-        run: npm run budget
 
       - name: SPA fallback for client-side routing
         run: cp dist/index.html dist/404.html

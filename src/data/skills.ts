@@ -12,6 +12,7 @@ export const skillCategories: SkillCategory[] = [
     icon: 'frontend',
     skills: [
       { name: 'React.js', level: 92 },
+      { name: 'Next.js', level: 82 },
       { name: 'Redux', level: 88 },
       { name: 'TanStack Query', level: 84 },
       { name: 'Tailwind & shadcn/ui', level: 86 },
@@ -27,6 +28,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Node.js', level: 92 },
       { name: 'Express.js', level: 90 },
       { name: 'NestJS', level: 65 },
+      { name: 'Strapi', level: 75 },
       { name: 'REST APIs', level: 92 },
       { name: 'JWT & OTP Auth', level: 88 },
       { name: 'RBAC & Clerk', level: 85 },
@@ -39,7 +41,7 @@ export const skillCategories: SkillCategory[] = [
     icon: 'database',
     skills: [
       { name: 'MongoDB', level: 90 },
-      { name: 'PostgreSQL', level: 78 },
+      { name: 'PostgreSQL', level: 72 },
       { name: 'SQLite & Supabase', level: 74 },
       { name: 'Pinecone (vectors)', level: 76 },
       { name: 'Database Design', level: 85 },
@@ -52,7 +54,7 @@ export const skillCategories: SkillCategory[] = [
     icon: 'cloud',
     skills: [
       { name: 'AWS S3', level: 85 },
-      { name: 'Docker', level: 68 },
+      { name: 'Docker (learning)', level: 40 },
       { name: 'Redis', level: 62 },
       { name: 'CI/CD', level: 65 },
       { name: 'Image Optimization', level: 80 },

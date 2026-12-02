@@ -1,17 +1,16 @@
-import { asset } from '../utils/asset';
+import { asset } from '../lib/asset';
 
 export const profile = {
   name: 'Sangram Dey',
-  title: 'Full Stack Engineer (MERN)',
+  title: 'Full Stack Developer',
   tagline:
-    'Shipping production SaaS and marketplace apps on the MERN stack, with secure APIs, subscription billing and LLM features like AI reports and RAG search.',
+    'Shipping production SaaS and marketplace apps with React, Node.js and Next.js, with secure APIs, subscription billing and LLM features like AI reports and RAG search.',
   greeting: "Hi, I'm",
   yearsExperience: 3,
   currentCompany: 'Viacon',
-  currentRole: 'MERN Stack Developer',
+  currentRole: 'Full Stack Developer',
   location: 'Kolkata, West Bengal',
-  phone: '7908915140',
-  email: 'sangrambktpc17@gmail.com',
+  email: 'sangram.official04@gmail.com',
   resumePath: asset('resume.pdf'),
   education: {
     degree: 'B.Tech in Computer Science & Engineering',
@@ -23,7 +22,7 @@ export const profile = {
     story:
       'Full Stack Engineer with 3+ years delivering production SaaS and marketplace apps on the MERN stack. I build secure REST APIs, RBAC, subscription billing and payment integrations, plus LLM features such as AI-generated reports and RAG search with Gemini and OpenAI.',
     goals:
-      'I use AI-assisted development (Cursor, Claude) to spend my time on system logic, data flow and business rules. Currently learning Redis, Docker, CI/CD and System Design.',
+      'I use AI-assisted development (Cursor, Claude) to spend my time on system logic, data flow and business rules. Currently learning Docker and AWS.',
     competencies: [
       'Full Stack Development',
       'REST API Development',
@@ -57,7 +56,6 @@ export const heroTechIcons = [
   'Stripe',
   'OpenAI',
   'AWS',
-  'PostgreSQL',
 ] as const;
 
 export const typingRoles = [
