@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { sfx } from '../audio/sfx';
+// import { sfx } from '../audio/sfx'; // Re-enable when sound returns.
 import { ROOM_BEATS } from '../story/room';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,7 +14,7 @@ export const roomBeat = () => (journey.ret > 0 ? ROOM_BEATS : journey.cam * ROOM
 
 /** The power-on sequence once assets have loaded: not scroll-driven, plays once in real time (sounds only if audio is already awake). */
 export function playBoot(reducedMotion: boolean, onDone: () => void) {
-  sfx.click();
-  if (!reducedMotion) gsap.delayedCall(0.25, () => sfx.boot());
+  // sfx.click();
+  // if (!reducedMotion) gsap.delayedCall(0.25, () => sfx.boot());
   return gsap.to(journey, { boot: 1, duration: reducedMotion ? 0.4 : 3.4, ease: 'none', onComplete: onDone });
 }

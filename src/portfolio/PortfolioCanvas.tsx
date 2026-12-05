@@ -181,7 +181,7 @@ function StageCamera() {
     if (snap) smoothLook.copy(look);
     else smoothLook.lerp(look, k);
     camera.lookAt(smoothLook);
-  });
+  }, -1);
   return null;
 }
 

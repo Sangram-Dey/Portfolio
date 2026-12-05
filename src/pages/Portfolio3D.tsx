@@ -19,9 +19,10 @@ import { GoldPointer, ScrollMarker } from '../portfolio/Pointer';
 import { buildFilmTimeline } from '../portfolio/timeline';
 import { GlowWipe } from '../portfolio/GlowWipe';
 import { CanvasGuard } from '../portfolio/CanvasGuard';
-import { SoundToggle, useSoundDirector } from '../portfolio/SoundControls';
-import { sound } from '../portfolio/sound';
-import { END_SAY } from '../portfolio/narration';
+// Audio and narration are temporarily disabled; their implementations remain in portfolio/.
+// import { SoundToggle, useSoundDirector } from '../portfolio/SoundControls';
+// import { sound } from '../portfolio/sound';
+// import { END_SAY } from '../portfolio/narration';
 import s from '../portfolio/ui/story.module.css';
 import p from '../portfolio/portfolio.module.css';
 
@@ -126,7 +127,7 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
   const [ended, setEnded] = useState(false);
   const endFirst = useRef<HTMLButtonElement>(null);
   const page = useRef<HTMLElement>(null);
-  useSoundDirector(page);
+  // useSoundDirector(page);
   const track = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLParagraphElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -146,7 +147,7 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
   useLayoutEffect(() => {
     if (!track.current) return;
     // replay: the room is dark again, exactly as on arrival, and powers on the same way; the end shows the ending card
-    const ctl = buildFilmTimeline(track.current, { cue: cue.current, progress: progress.current }, prefersReducedMotion(), () => { sound.play('system_awaken'); playBoot(prefersReducedMotion(), () => {}); }, setEnded);
+    const ctl = buildFilmTimeline(track.current, { cue: cue.current, progress: progress.current }, prefersReducedMotion(), () => { /* sound.play('system_awaken'); */ playBoot(prefersReducedMotion(), () => {}); }, setEnded);
     scroll.current = ctl;
     return () => {
       ctl.dispose();
@@ -169,8 +170,8 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
     // each panel types from the moment it comes on screen, and starts over if it leaves and comes back
     const since: Partial<Record<TextId, number>> = {};
     const instant = prefersReducedMotion();
-    const typedLen: Partial<Record<TextId, number>> = {};
-    const clicked: Partial<Record<TextId, number>> = {};
+    // const typedLen: Partial<Record<TextId, number>> = {};
+    // const clicked: Partial<Record<TextId, number>> = {};
     const tick = () => {
       if (tiltOn && heroName.current) {
         tilt.x += (aim.x - tilt.x) * 0.08;
@@ -204,9 +205,9 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
         const typedSoFar = instant ? 1e5 : since[id] === undefined ? 0 : ((performance.now() - since[id]!) / 1000) * CPS;
         el.style.setProperty('--tp', typedSoFar.toFixed(1));
         // a key click while this panel is still typing (sound.ts spaces the clicks out)
-        typedLen[id] ??= Math.max(0, ...[...el.querySelectorAll<HTMLElement>(`.${p.typed}`)].map((t) => Number(t.style.getPropertyValue('--o')) + t.childElementCount));
-        if (!instant && alpha > 0.05 && Math.floor(typedSoFar) > (clicked[id] ?? 0) && typedSoFar < typedLen[id]!) sound.play('key');
-        clicked[id] = Math.floor(typedSoFar);
+        // typedLen[id] ??= Math.max(0, ...[...el.querySelectorAll<HTMLElement>(`.${p.typed}`)].map((t) => Number(t.style.getPropertyValue('--o')) + t.childElementCount));
+        // if (!instant && alpha > 0.05 && Math.floor(typedSoFar) > (clicked[id] ?? 0) && typedSoFar < typedLen[id]!) sound.play('key');
+        // clicked[id] = Math.floor(typedSoFar);
         // the hero lands still a little large from the screen it came through, and settles
         if (id === 'hero') el.style.scale = film.beat < TEXT.hero[0] + 1 ? String(1 + 0.3 * (1 - alpha)) : '';
       }
@@ -222,7 +223,7 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
   // the room powers on once everything has loaded; only then can you scroll
   const onLoaded = useCallback(() => {
     setLoaded(true);
-    sound.play('system_awaken');
+    // sound.play('system_awaken');
     playBoot(prefersReducedMotion(), () => setReady(true));
   }, []);
   useEffect(() => {
@@ -237,8 +238,8 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
   useEffect(() => {
     if (!ended) return;
     endFirst.current?.focus({ preventScroll: true });
-    sound.play('panel_reveal');
-    sound.say(END_SAY);
+    // sound.play('panel_reveal');
+    // sound.say(END_SAY);
   }, [ended]); // keyboard users land on the options
 
   const idx = CHAPTERS.findIndex((c) => c.id === chapter);
@@ -277,7 +278,7 @@ export default function Portfolio3D({ onClassic, onFail }: { onClassic: () => vo
           <span>{String(idx + 1).padStart(2, '0')}</span> {CHAPTERS[idx].label}
         </p>
         <div className={s.topActions}>
-          <SoundToggle />
+          {/* <SoundToggle /> */}
           <button type="button" data-sound="panel_close" onClick={onClassic}>Classic view</button>
         </div>
       </header>

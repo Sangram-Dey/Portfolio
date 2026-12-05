@@ -14,6 +14,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
+  padding-top: var(--nav-h);
   font-family: var(--mono);
   background:
     radial-gradient(60rem 30rem at 85% -5%, rgba(229, 69, 43, 0.07), transparent 70%),
@@ -55,13 +56,17 @@
 
 /* ---------- top bar ---------- */
 .nav {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 20;
+  left: 0;
+  right: 0;
+  z-index: 100;
   height: var(--nav-h);
-  background: rgba(13, 11, 10, 0.72);
-  backdrop-filter: blur(14px) saturate(1.2);
+  background: linear-gradient(180deg, rgba(35, 24, 15, 0.46), rgba(35, 24, 15, 0.24));
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
   border-bottom: 1px solid var(--edge);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
 }
 .navInner {
   width: var(--wrap);
@@ -943,8 +948,32 @@
   }
 }
 @media (max-width: 860px) {
+  .root {
+    --nav-h: 105px;
+  }
+  .navInner {
+    position: relative;
+    align-items: flex-start;
+    padding-top: 0.85rem;
+  }
   .links {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .links::-webkit-scrollbar {
     display: none;
+  }
+  .links ul {
+    width: max-content;
+    gap: 1.25rem;
+  }
+  .links a {
+    white-space: nowrap;
+    padding: 0.65rem 0;
   }
   .project {
     grid-template-columns: 1fr;

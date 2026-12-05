@@ -14,19 +14,19 @@ export const portfolioData = {
   profile: {
     name: 'Sangram Dey',
     title: 'Full Stack Developer · AI Engineer in Progress',
-    tagline: 'I build web apps, backends and AI features, start to finish.',
+    tagline: 'I turn product ideas into working applications—from responsive interfaces and secure APIs to payments and practical AI features.',
     location: 'Kolkata, West Bengal',
   },
   about: {
     story:
-      'I like owning a feature from the database to the button. For 3+ years I’ve built SaaS and marketplace products with the MERN stack. Now I also add AI features that answer from real data, not guesses.',
+      'I’m Sangram, a full stack developer based in Kolkata. For over 3 years, I’ve built SaaS products and marketplaces, from React interfaces to APIs, payments and integrations. I enjoy understanding the problem behind a feature and carrying it through to a useful, maintainable solution. More recently, I’ve been building AI features that help people work with their own data.',
     highlights: [
-      '3+ years building production apps',
+      '3+ years building production SaaS and marketplaces',
       'React, Node.js and MongoDB',
-      'Secure APIs, auth and role-based access',
-      'Stripe, PayPal and OpenPix payments',
-      'AI-powered applications',
-      'Growing toward Full-Stack AI Engineering',
+      'Secure APIs and role-based access',
+      'Stripe, PayPal and OpenPix integrations',
+      'AI features and document-based search',
+      'Growing toward full-stack AI engineering',
     ],
   },
   skills: [

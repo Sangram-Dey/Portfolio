@@ -275,7 +275,7 @@ export function ClassicView({ onSwitch3d }: { onSwitch3d?: () => void }) {
         <h2 className={c.contactTitle} aria-label={CONTACT_LINE}>
           {CONTACT_LINE.split(' ').map((w) => <span key={w} className={c.wordMask} aria-hidden="true"><span className={c.word}>{w}</span></span>)}
         </h2>
-        <p className={c.lede}>Open to full-stack and AI product work. The quickest way to reach me is email.</p>
+        <p className={c.lede}>Have a product idea or a role in mind? I’d love to hear about it. Email is the quickest way to reach me.</p>
         <div className={c.contactActions}>
           <button type="button" className={c.primary} onClick={copy} onPointerMove={pull} onPointerLeave={release}>
             {copied ? 'Copied ✓' : contact.email}
@@ -416,17 +416,22 @@ function Section({ n, id, title, children }: { n: number; id: string; title: str
   );
 }
 
-/** The section in the middle of the viewport. */
+/** Follow the section at the reading line, including the first and last page positions. */
 function useActiveSection() {
   const [id, setId] = useState('');
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) setId(e.target.id); }),
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    SECTIONS.forEach((sct) => { const el = document.getElementById(sct.id); if (el) io.observe(el); });
-    return () => io.disconnect();
+    const update = () => {
+      const sections = SECTIONS.map((section) => document.getElementById(section.id));
+      const line = window.innerHeight * 0.4;
+      let current = '';
+      sections.forEach((el) => { if (el && el.getBoundingClientRect().top <= line) current = el.id; });
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = SECTIONS[SECTIONS.length - 1].id;
+      setId(current);
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    return () => { removeEventListener('scroll', update); removeEventListener('resize', update); };
   }, []);
   return id;
 }

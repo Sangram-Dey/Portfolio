@@ -173,7 +173,8 @@ export function HeroFlame({ narrow }: { narrow: boolean }) {
 
   // point size in pixels at 1 m: a few pixels per dot at the hero's distance, sharper screens draw them a little bigger
   const px = useThree((st) => st.size.height * st.viewport.dpr * 0.0028);
-  const mats = useMemo(() => ({ sphere: sphereShader(), dust: dustShader(px), halo: new MeshBasicMaterial({ map: haloTex(), transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0 }) }), [px]);
+  const mats = useMemo(() => ({ sphere: sphereShader(), dust: dustShader(1), halo: new MeshBasicMaterial({ map: haloTex(), transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0 }) }), []);
+  useEffect(() => { mats.dust.uniforms.uPx.value = px; }, [mats, px]);
   const geos = useMemo(() => {
     const dust = new BufferGeometry();
     const seed = new Float32Array(count * 4).map(() => Math.random());
@@ -183,8 +184,8 @@ export function HeroFlame({ narrow }: { narrow: boolean }) {
   }, [count, narrow]);
   useEffect(() => () => {
     Object.values(mats).forEach((m) => { (m as MeshBasicMaterial).map?.dispose(); m.dispose(); });
-    Object.values(geos).forEach((g) => g.dispose());
-  }, [mats, geos]);
+  }, [mats]);
+  useEffect(() => () => { Object.values(geos).forEach((g) => g.dispose()); }, [geos]);
 
   // the laptop: the room's model, lid open, an editor on its screen; every material fades on its own
   const { scene: laptopModel } = useGLTF(ASSETS.laptop);
@@ -253,6 +254,8 @@ export function HeroFlame({ narrow }: { narrow: boolean }) {
       sphere.current.rotation.y = tools.spin;
       sphere.current.rotation.x = Math.sin(tools.t * 0.07) * 0.15 * (1 - flat);
       dust.current?.scale.setScalar(r);
+      // Pointer intersections must use this frame's position, scale and rotation.
+      g.updateWorldMatrix(true, true);
       if (halo.current) {
         halo.current.position.copy(tools.dir).multiplyScalar(r * 1.3); // just behind the flame, facing the camera
         halo.current.lookAt(camera.position);

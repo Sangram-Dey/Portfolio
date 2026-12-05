@@ -11,8 +11,8 @@ import type { Project } from '../data/projects';
 export const HERO = {
   name: 'Sangram Dey',
   title: 'Full Stack Developer · MERN + AI',
-  intro: 'I build web apps from start to finish: secure APIs, clean dashboards, payments, and AI features that answer from real data.',
-  focus: '3+ years building SaaS and marketplace products with React, Node.js and MongoDB, plus AI search and LLM features.',
+  intro: 'I turn product ideas into working applications—from responsive interfaces and secure APIs to payments and practical AI features.',
+  focus: 'For over 3 years, I’ve built SaaS products and marketplaces with React, Node.js and MongoDB, and more recently AI features grounded in real data.',
 };
 
 export type Skill = { name: string; use: string };
